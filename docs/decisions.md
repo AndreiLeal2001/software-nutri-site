@@ -4,6 +4,7 @@
 |---|---|---|
 | Blog desvinculado do sistema | Sim; origens separadas | decidido |
 | Objetivo do blog | B: autoridade/audiência | decidido |
+| Escopo do blog | Exclusivo da nutricionista; portfólio do fundador; não comercializado. O produto comercial é o sistema clínico (outra URL, só um link no site) | decidido |
 | Quem escreve | Nutricionista (autora e validadora) | decidido |
 | Painel | Próprio, baseado em Git (GitHub) | decidido |
 | Ordem | Site antes do painel | decidido |

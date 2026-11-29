@@ -4,6 +4,8 @@ Status: **proposto** (aguarda decisão do fundador). Data: 29/11/2026.
 Relacionada: ADR-001 (aciona o plano B previsto nela).
 
 ## Contexto
+- **Escopo (decidido pelo fundador em 29/11/2026):** o blog é exclusivo da nutricionista e serve de portfólio do fundador. **Não será comercializado.** O produto comercial é o sistema clínico, em outra URL; o site só tem um link para ele (SITE-05). O site público não tem autenticação.
+- Consequência: a exigência de conta GitHub para a autora afeta **uma única pessoa interna**, não clientes. A objeção comercial a contas GitHub vale para o sistema clínico, não para este painel.
 - A nutricionista está escrevendo os posts e precisa publicá-los sem depender do desenvolvedor.
 - O painel exige estar acessível pela internet, com login: depende de hospedagem e domínio (antes previstos para a S2).
 - ADR-001 previa painel próprio (2–3 semanas parciais) com Decap CMS como plano B. Para uma única autora, um painel próprio é esforço desproporcional; o controle de qualidade já está no schema, no gate de CI e na revisão por PR.
