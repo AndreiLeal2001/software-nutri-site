@@ -1,0 +1,41 @@
+---
+// Decorative, CSS-only produce motif for the home hero. Hidden from assistive tech.
+---
+
+<div class="lime" aria-hidden="true">
+  <div class="pith">
+    <div class="flesh"></div>
+  </div>
+</div>
+
+<style>
+  .lime {
+    width: clamp(13rem, 36vw, 27rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 4.5%;
+    background: radial-gradient(circle at 30% 30%, #3f8a64, var(--couve) 60%, #24563f);
+    animation: slice-in 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .pith {
+    height: 100%;
+    border-radius: 50%;
+    padding: 4%;
+    background: #f1f6df;
+  }
+  .flesh {
+    height: 100%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, #f1f6df 0 7%, transparent 7.5%),
+      repeating-conic-gradient(from 8deg, #b7d55e 0 32deg, #f1f6df 32deg 36deg);
+    -webkit-mask: radial-gradient(circle, #000 0 98%, transparent 99%);
+    mask: radial-gradient(circle, #000 0 98%, transparent 99%);
+  }
+  @keyframes slice-in {
+    from {
+      transform: rotate(-60deg) scale(0.86);
+      opacity: 0;
+    }
+  }
+</style>

@@ -1,25 +1,119 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LimeSlice from '../components/LimeSlice.astro';
 import PostList from '../components/PostList.astro';
 import { getPublishedPosts } from '../lib/content.ts';
-import { PENDING, SITE_NAME } from '../lib/site.ts';
+import { PENDING, SITE_NAME, TAGLINE } from '../lib/site.ts';
 
 const recent = (await getPublishedPosts()).slice(0, 3);
 ---
 
 <BaseLayout title={SITE_NAME} description="Conteúdo educativo sobre nutrição, escrito por nutricionista.">
-  <h1>{SITE_NAME}</h1>
-  <section aria-labelledby="apresentacao">
-    <h2 id="apresentacao">Apresentação</h2>
-    <p class="pending">{PENDING('apresentação da profissional (SITE-01), redigida pela nutricionista')}</p>
+  <section class="hero" aria-labelledby="titulo">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1 id="titulo">{TAGLINE}</h1>
+        <div class="intro">
+          <p class="pending">
+            {PENDING('apresentação da profissional (SITE-01), redigida pela nutricionista')}
+          </p>
+        </div>
+        <p class="actions">
+          <a class="button" href="/blog/">
+            Ler os posts
+          </a>
+          <a class="button ghost" href="/sobre/">
+            Conhecer a nutricionista
+          </a>
+        </p>
+      </div>
+      <div class="hero-art">
+        <LimeSlice />
+      </div>
+    </div>
   </section>
-  <section aria-labelledby="recentes">
+
+  <section class="container recent" aria-labelledby="recentes">
     <h2 id="recentes">Posts recentes</h2>
-    <PostList posts={recent} headingLevel="h3" />
+    <PostList posts={recent} headingLevel="h3" featureFirst />
     {recent.length > 0 && (
-      <p>
+      <p class="all">
         <a href="/blog/">Ver todos os posts</a>
       </p>
     )}
   </section>
 </BaseLayout>
+
+<style>
+  .hero {
+    overflow: hidden;
+    padding-block: var(--space-4) var(--space-5);
+  }
+  .hero-grid {
+    display: grid;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  h1 {
+    font-size: var(--step-4);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    margin: 0 0 var(--space-3);
+    max-width: 14ch;
+  }
+  .intro {
+    max-width: 34rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    margin-top: var(--space-3);
+  }
+  .button {
+    display: inline-block;
+    padding: 0.75rem 1.35rem;
+    border-radius: 999px;
+    background: var(--leaf);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 650;
+    text-decoration: none;
+    border: 2px solid var(--leaf);
+  }
+  .button:hover {
+    background: var(--couve);
+    border-color: var(--couve);
+  }
+  .ghost {
+    background: transparent;
+    color: var(--leaf);
+  }
+  .ghost:hover {
+    background: var(--mist);
+    border-color: var(--leaf);
+  }
+  .hero-art {
+    order: -1;
+    justify-self: end;
+    margin-right: -18%;
+  }
+  @media (min-width: 52rem) {
+    .hero-grid {
+      grid-template-columns: 1.35fr 1fr;
+    }
+    .hero-art {
+      order: 0;
+      margin-right: -30%;
+    }
+  }
+  .recent h2 {
+    margin-bottom: var(--space-3);
+  }
+  .all {
+    margin-top: var(--space-3);
+    font-family: var(--font-display);
+    font-weight: 650;
+  }
+</style>

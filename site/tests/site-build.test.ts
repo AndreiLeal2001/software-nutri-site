@@ -114,8 +114,11 @@ describe('post page (SITE-03, SITE-07)', () => {
   });
 
   it('separates date and category in post cards', () => {
-    const meta = page('/blog/').querySelector('.post-card .meta')?.textContent.replace(/\s+/g, ' ').trim();
-    expect(meta).toBe('1 de março de 2026 · Geral');
+    const meta = page('/blog/').querySelector('.post-card .meta');
+    expect(meta?.querySelector('time')?.textContent).toBe('1 de março de 2026');
+    expect(meta?.querySelector('a.category')?.textContent.trim()).toBe('Geral');
+    // Text must stay separated for screen readers and copy/paste, not only visually.
+    expect(meta?.textContent.replace(/\s+/g, ' ').trim()).toBe('1 de março de 2026 Geral');
   });
 });
 

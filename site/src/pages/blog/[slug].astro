@@ -20,47 +20,114 @@ const { Content } = await render(post);
 ---
 
 <BaseLayout title={title} description={summary}>
-  <article>
-    <header>
-      <p class="category">
-        <a href={`/blog/categorias/${category}/`}>{CATEGORY_LABELS[category]}</a>
-      </p>
+  <article class="container post">
+    <header class="post-head">
+      <a class="category" href={`/blog/categorias/${category}/`}>
+        {CATEGORY_LABELS[category]}
+      </a>
       <h1>{title}</h1>
       <p class="summary">{summary}</p>
-      <p class="byline">
-        Por {author.name} (<abbr title="Conselho Regional de Nutricionistas">CRN</abbr>: {author.crn})
-      </p>
-      <p class="dates">
-        Publicado em <time datetime={isoDate(publishedAt)}>{formatDate(publishedAt)}</time>. Revisado em{' '}
-        <time datetime={isoDate(reviewedAt)}>{formatDate(reviewedAt)}</time>.
-      </p>
+      <div class="byline">
+        <p class="author">
+          {author.name}
+          <span class="crn">
+            <abbr title="Conselho Regional de Nutricionistas">CRN</abbr> {author.crn}
+          </span>
+        </p>
+        <p class="dates">
+          Publicado em <time datetime={isoDate(publishedAt)}>{formatDate(publishedAt)}</time>. Revisado em{' '}
+          <time datetime={isoDate(reviewedAt)}>{formatDate(reviewedAt)}</time>.
+        </p>
+      </div>
     </header>
-    <Image
-      src={cover.src}
-      alt={cover.alt}
-      widths={[480, 768, 1200]}
-      sizes="(min-width: 42rem) 42rem, 100vw"
-    />
-    <Disclaimer />
-    <div class="post-body">
-      <Content />
+    <figure class="cover">
+      <Image
+        src={cover.src}
+        alt={cover.alt}
+        widths={[480, 768, 1200, 1600]}
+        sizes="(min-width: 60rem) 60rem, 100vw"
+      />
+    </figure>
+    <div class="column">
+      <Disclaimer />
+      <div class="post-body">
+        <Content />
+      </div>
+      <References references={references} />
     </div>
-    <References references={references} />
   </article>
 </BaseLayout>
 
 <style>
-  .category,
-  .byline,
-  .dates {
-    color: var(--color-muted);
-    margin-block: 0 var(--space-1);
+  .post-head,
+  .column {
+    max-width: var(--measure);
   }
-  .summary {
-    font-size: 1.15rem;
+  .post-head {
+    padding-top: var(--space-4);
   }
   h1 {
-    line-height: 1.2;
-    margin-block: var(--space-1);
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin: var(--space-2) 0;
+  }
+  .summary {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0 0 var(--space-3);
+  }
+  .byline {
+    border-left: 4px solid var(--maracuja);
+    padding-left: var(--space-2);
+  }
+  .byline p {
+    margin: 0;
+  }
+  .author {
+    font-family: var(--font-display);
+    font-weight: 650;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+  .crn {
+    font-weight: 500;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  .dates {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  .cover {
+    margin: var(--space-4) 0 0;
+  }
+  .cover :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .post-body :global(h2) {
+    margin-top: var(--space-4);
+  }
+  .post-body :global(h3) {
+    margin-top: var(--space-3);
+  }
+  .post-body :global(img) {
+    border-radius: calc(var(--radius) * 0.7);
+  }
+  .post-body :global(blockquote) {
+    margin: var(--space-3) 0;
+    padding: var(--space-1) var(--space-3);
+    border-left: 4px solid var(--couve);
+    font-style: italic;
+  }
+  .post-body :global(li + li) {
+    margin-top: 0.35rem;
   }
 </style>

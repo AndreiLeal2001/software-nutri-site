@@ -10,17 +10,50 @@ const categories = categoriesInUse(posts);
 ---
 
 <BaseLayout title="Blog" description="Todos os posts publicados.">
-  <h1>Blog</h1>
-  {categories.length > 0 && (
-    <nav aria-label="Categorias">
-      <ul>
-        {categories.map((c) => (
-          <li>
-            <a href={`/blog/categorias/${c}/`}>{CATEGORY_LABELS[c]}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )}
-  <PostList posts={posts} />
+  <div class="container">
+    <header class="page-head">
+      <h1>Blog</h1>
+      <p class="lead">Textos curtos sobre alimentação, cada um com as referências que o sustentam.</p>
+      {categories.length > 0 && (
+        <nav aria-label="Categorias">
+          <ul class="cats">
+            {categories.map((c) => (
+              <li>
+                <a class="category" href={`/blog/categorias/${c}/`}>
+                  {CATEGORY_LABELS[c]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
+    <PostList posts={posts} />
+  </div>
 </BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--space-4) var(--space-3);
+    max-width: var(--measure);
+  }
+  h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+    margin: 0 0 var(--space-2);
+  }
+  .lead {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0;
+  }
+  .cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+  }
+</style>
