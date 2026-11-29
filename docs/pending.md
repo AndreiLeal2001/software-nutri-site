@@ -12,7 +12,7 @@
 - [ ] Arquivar (fora deste repositório) a evidência de licença das tabelas nutricionais.
 - [ ] WhatsApp direct link: entra ou não?
 - [x] Decidir ADR-002: painel próprio em Workers + D1, publicação automática, perfis SuperAdmin e Admin.
-- [ ] Tornar o repositório público (após limpeza de `docs/` e decisão sobre o histórico do Git).
+- [ ] Tornar o repositório público após o merge da limpeza de `docs/` (histórico do Git aceito como está).
 - [ ] Após público: proteção da `main`, auto-merge, aprovação de CI para PRs de forks, secret scanning e push protection.
 - [ ] Criar a GitHub App do painel (permissão mínima, só este repositório).
 - [ ] Domínio.
