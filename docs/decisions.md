@@ -9,5 +9,7 @@
 | Ordem | Site antes do painel | decidido |
 | Execução inicial | Local; domínio e nuvem depois | decidido |
 | Plano B do painel | Decap CMS se v1 > 2–3 semanas parciais | proposto |
-| Gerador estático | Astro | proposto |
+| Gerador estático | Astro 7 + TypeScript 6 + Markdown puro (sem MDX) | decidido (S0) |
+| Estrutura | `content/` na raiz (único alvo do painel) + `site/` (projeto Astro) | decidido (S0) |
+| Categorias | Enum provisório `geral` até definição da nutricionista | proposto |
 | Hospedagem/CDN, e-mail, domínio | — | pendente |

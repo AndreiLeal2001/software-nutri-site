@@ -9,7 +9,8 @@ content/ (Markdown + front matter)  --build-->  site estático (www)
 ```
 
 ## Decisões
-- Gerador estático: **proposto** Astro (confirmar em plan mode). Alternativas a comparar: Eleventy, Next.js export. Critério: simplicidade, zero JS por padrão, content collections com schema.
+- Gerador estático: **decidido** Astro 7 (S0). Eleventy descartado por exigir schema manual; Next.js export descartado por runtime React desnecessário.
+- Markdown restrito em duas camadas: gate de CI (`site/scripts/content-gate.ts`) e `rehype-sanitize` no render.
 - Schema de conteúdo é **fonte única**: valida formulário do painel, backend do painel e gate de CI.
 - Markdown restrito, sem HTML cru.
 - Imagens: validação de tipo/tamanho, remoção de EXIF, otimização no build.
