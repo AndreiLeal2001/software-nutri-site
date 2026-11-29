@@ -7,6 +7,11 @@ import { z } from 'astro/zod';
 
 // Closed list, editorial decision of the nutritionist (pending). Provisional value only.
 export const POST_CATEGORIES = ['geral'] as const;
+export type PostCategory = (typeof POST_CATEGORIES)[number];
+
+export const CATEGORY_LABELS: Record<PostCategory, string> = {
+  geral: 'Geral',
+};
 
 export const POST_STATUSES = ['draft', 'review', 'published', 'archived'] as const;
 

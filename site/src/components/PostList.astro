@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostCard from './PostCard.astro';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+  headingLevel?: 'h2' | 'h3' | undefined;
+}
+
+const { posts, headingLevel } = Astro.props;
+---
+
+{posts.length === 0 ? (
+  <p class="empty">Nenhum post publicado ainda.</p>
+) : (
+  posts.map((post) => <PostCard post={post} headingLevel={headingLevel} />)
+)}

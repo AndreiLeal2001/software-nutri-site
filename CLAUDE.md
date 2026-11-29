@@ -25,7 +25,7 @@ Run from `site/`:
 - `npm run check` typecheck + content schema (`astro check`)
 - `npm run lint` ESLint + Prettier check; `npm run format` to fix formatting
 - `npm run validate:content` content gate (front matter schema, no raw HTML, link schemes, local images)
-- `npm test` Vitest (content gate tests, synthetic fixtures only)
+- `npm test` Vitest: content gate, post helpers, and a real build against synthetic fixtures (`tests/fixtures/content`, via `CONTENT_DIR`) asserting routes, metadata, no JS, no external resources and no broken links
 CI (`.github/workflows/ci.yml`) runs: ci, validate:content, check, lint, test, build. Actions pinned by SHA.
 
 ## Non-negotiable rules (each must be testable)

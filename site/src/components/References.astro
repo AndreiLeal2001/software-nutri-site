@@ -1,0 +1,31 @@
+---
+interface Props {
+  references: { citation: string; url?: string | undefined }[];
+}
+
+const { references } = Astro.props;
+---
+
+<section class="references" aria-labelledby="referencias">
+  <h2 id="referencias">Referências</h2>
+  <ol>
+    {references.map((ref) => (
+      <li>
+        {ref.url ? (
+          <a href={ref.url} rel="noopener noreferrer">
+            {ref.citation}
+          </a>
+        ) : (
+          ref.citation
+        )}
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .references {
+    margin-top: var(--space-4);
+    font-size: 0.95rem;
+  }
+</style>

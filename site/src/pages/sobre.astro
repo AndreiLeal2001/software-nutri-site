@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PENDING } from '../lib/site.ts';
+---
+
+<BaseLayout title="Sobre" description="Sobre a nutricionista responsável pelo conteúdo.">
+  <h1>Sobre</h1>
+  <p class="pending">{PENDING('texto da página Sobre (SITE-04), redigido pela nutricionista')}</p>
+</BaseLayout>

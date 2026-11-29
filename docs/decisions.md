@@ -12,4 +12,8 @@
 | Gerador estático | Astro 7 + TypeScript 6 + Markdown puro (sem MDX) | decidido (S0) |
 | Estrutura | `content/` na raiz (único alvo do painel) + `site/` (projeto Astro) | decidido (S0) |
 | Categorias | Enum provisório `geral` até definição da nutricionista | proposto |
+| Status no build | Só `published` é gerado; `draft`, `review` e `archived` não geram página nem aparecem em listas | decidido (S1) |
+| Tags | Fora por ora; só categorias (schema não tem tags) | decidido (S1) |
+| Link para o `app` (SITE-05) | Entra só na S3, quando o destino existir | decidido (S1) |
+| Acessibilidade automatizada (Playwright + axe) | S2 | decidido (S1) |
 | Hospedagem/CDN, e-mail, domínio | — | pendente |

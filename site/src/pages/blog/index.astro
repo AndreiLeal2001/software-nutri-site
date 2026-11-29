@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { CATEGORY_LABELS } from '../../content/post-schema.ts';
+import { getPublishedPosts } from '../../lib/content.ts';
+import { categoriesInUse } from '../../lib/posts.ts';
+
+const posts = await getPublishedPosts();
+const categories = categoriesInUse(posts);
+---
+
+<BaseLayout title="Blog" description="Todos os posts publicados.">
+  <h1>Blog</h1>
+  {categories.length > 0 && (
+    <nav aria-label="Categorias">
+      <ul>
+        {categories.map((c) => (
+          <li>
+            <a href={`/blog/categorias/${c}/`}>{CATEGORY_LABELS[c]}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  <PostList posts={posts} />
+</BaseLayout>
