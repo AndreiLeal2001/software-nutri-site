@@ -11,5 +11,7 @@
 - [ ] Tagline da home (`TAGLINE` em `site/src/lib/site.ts`): texto provisório, confirmar com a nutricionista.
 - [ ] Arquivar evidência de que as tabelas nutricionais permitem uso comercial com citação.
 - [ ] WhatsApp direct link: entra ou não?
-- [ ] Plano do GitHub e disponibilidade de secret scanning.
+- [ ] Plano do GitHub e visibilidade do repositório: define se a `main` pode ser protegida (bloqueante da ADR-002) e se há secret scanning.
+- [ ] Decidir ADR-002 (Cloudflare Pages + Decap CMS).
+- [ ] Conta GitHub da nutricionista com 2FA ativo.
 - [ ] Domínio, hospedagem, CDN.
