@@ -5,13 +5,35 @@ import PostCard from './PostCard.astro';
 interface Props {
   posts: CollectionEntry<'posts'>[];
   headingLevel?: 'h2' | 'h3' | undefined;
+  featureFirst?: boolean | undefined;
 }
 
-const { posts, headingLevel } = Astro.props;
+const { posts, headingLevel, featureFirst = false } = Astro.props;
 ---
 
 {posts.length === 0 ? (
-  <p class="empty">Nenhum post publicado ainda.</p>
+  <div class="empty">
+    <p>Nenhum post publicado ainda. Os primeiros textos estão sendo preparados pela nutricionista.</p>
+  </div>
 ) : (
-  posts.map((post) => <PostCard post={post} headingLevel={headingLevel} />)
+  <div class="post-list">
+    {posts.map((post, i) => (
+      <PostCard post={post} headingLevel={headingLevel} featured={featureFirst && i === 0} />
+    ))}
+  </div>
 )}
+
+<style>
+  .post-list {
+    border-bottom: 1.5px solid var(--rule);
+  }
+  .empty {
+    border: 1.5px dashed var(--rule);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+    color: var(--muted);
+  }
+  .empty p {
+    margin: 0;
+  }
+</style>

@@ -20,9 +20,35 @@ const label = CATEGORY_LABELS[category];
 ---
 
 <BaseLayout title={`Categoria: ${label}`} description={`Posts da categoria ${label}.`}>
-  <h1>Categoria: {label}</h1>
-  <p>
-    <a href="/blog/">Todos os posts</a>
-  </p>
-  <PostList posts={posts} />
+  <div class="container">
+    <header class="page-head">
+      <p class="back">
+        <a href="/blog/">Todos os posts</a>
+      </p>
+      <h1>{label}</h1>
+      <p class="count">{posts.length === 1 ? '1 post' : `${posts.length} posts`} nesta categoria</p>
+    </header>
+    <PostList posts={posts} />
+  </div>
 </BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--space-4) var(--space-3);
+  }
+  .back {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+    color: var(--beterraba);
+    margin: 0;
+  }
+  .count {
+    color: var(--muted);
+    margin: var(--space-1) 0 0;
+  }
+</style>

@@ -1,11 +1,42 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LimeSlice from '../components/LimeSlice.astro';
 ---
 
 <BaseLayout title="Página não encontrada" description="A página procurada não existe.">
-  <h1>Página não encontrada</h1>
-  <p>O endereço pode ter mudado ou o conteúdo foi removido.</p>
-  <p>
-    <a href="/blog/">Ir para o blog</a>
-  </p>
+  <div class="container page">
+    <div class="art">
+      <LimeSlice />
+    </div>
+    <div>
+      <h1>Página não encontrada</h1>
+      <p>O endereço pode ter mudado ou o conteúdo foi removido. Os posts publicados estão todos no blog.</p>
+      <p>
+        <a href="/blog/">Ir para o blog</a>
+      </p>
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  .page {
+    display: grid;
+    gap: var(--space-3);
+    align-items: center;
+    padding-top: var(--space-4);
+  }
+  .art {
+    max-width: 12rem;
+  }
+  .art :global(.lime) {
+    width: 100%;
+  }
+  h1 {
+    font-size: var(--step-3);
+  }
+  @media (min-width: 46rem) {
+    .page {
+      grid-template-columns: 12rem 1fr;
+    }
+  }
+</style>

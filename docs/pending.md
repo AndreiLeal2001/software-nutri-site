@@ -7,7 +7,8 @@
 - [ ] Disclaimer padrão redigido pela nutricionista (hoje: texto provisório com marcador `[PENDENTE]` em `site/src/lib/site.ts`).
 - [ ] Textos da apresentação (home) e da página Sobre (marcadores `[PENDENTE]`).
 - [ ] 2–3 posts reais validados pela nutricionista (critério de pronto da S1).
-- [ ] Layout de referência (inspiração: site da Giulia Celli, sem copiar): definir identidade visual própria.
+- [ ] Identidade visual: validar a proposta provisória (tokens em `site/src/styles/global.css`) ou substituir.
+- [ ] Tagline da home (`TAGLINE` em `site/src/lib/site.ts`): texto provisório, confirmar com a nutricionista.
 - [ ] Arquivar evidência de que as tabelas nutricionais permitem uso comercial com citação.
 - [ ] WhatsApp direct link: entra ou não?
 - [ ] Plano do GitHub e disponibilidade de secret scanning.

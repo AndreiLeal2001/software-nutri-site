@@ -16,4 +16,5 @@
 | Tags | Fora por ora; só categorias (schema não tem tags) | decidido (S1) |
 | Link para o `app` (SITE-05) | Entra só na S3, quando o destino existir | decidido (S1) |
 | Acessibilidade automatizada (Playwright + axe) | S2 | decidido (S1) |
+| Identidade visual | Provisória: paleta "feira" (verde-folha, couve, maracujá, beterraba), Bricolage Grotesque + Literata auto-hospedadas (OFL), fatia de limão em CSS como motivo | proposto |
 | Hospedagem/CDN, e-mail, domínio | — | pendente |

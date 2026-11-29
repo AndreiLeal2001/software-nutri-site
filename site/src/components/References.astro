@@ -26,6 +26,22 @@ const { references } = Astro.props;
 <style>
   .references {
     margin-top: var(--space-4);
-    font-size: 0.95rem;
+    padding-top: var(--space-3);
+    border-top: 1.5px solid var(--rule);
+    font-size: var(--step--1);
+  }
+  .references h2 {
+    font-size: var(--step-1);
+    margin-top: 0;
+  }
+  ol {
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  li::marker {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--couve);
   }
 </style>

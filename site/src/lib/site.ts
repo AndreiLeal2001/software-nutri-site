@@ -1,5 +1,8 @@
 export const SITE_NAME = 'Software Nutri';
 
+// Provisional tagline (site copy, not a clinical claim); confirm with the nutritionist.
+export const TAGLINE = 'Nutrição do dia a dia, explicada com referências.';
+
 /** Pending nutritionist copy is marked visibly so it cannot ship unnoticed. */
 export const PENDING = (what: string) => `[PENDENTE: ${what}]`;
 

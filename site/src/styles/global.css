@@ -1,17 +1,44 @@
-/* Provisional neutral tokens until the visual identity is defined (docs/pending.md). */
+/*
+ * Provisional visual identity (docs/pending.md): "feira" palette taken from produce,
+ * Bricolage Grotesque for headings, Literata for long-form reading. Fonts are bundled
+ * at build time (no third-party requests).
+ */
+@import '@fontsource-variable/bricolage-grotesque/index.css';
+@import '@fontsource-variable/literata/opsz.css';
+@import '@fontsource-variable/literata/opsz-italic.css';
+
 :root {
-  --color-bg: #ffffff;
-  --color-text: #1f2328;
-  --color-muted: #57606a;
-  --color-accent: #1f5f4a;
-  --color-border: #d0d7de;
-  --color-note-bg: #f3f6f4;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --measure: 42rem;
+  /* Palette */
+  --leaf: #17362b; /* text, footer band */
+  --couve: #2f6b4f; /* links, primary accent */
+  --maracuja: #f4c95d; /* highlight fills only (never text on paper) */
+  --beterraba: #8e2c55; /* category labels */
+  --paper: #fbfcf8; /* page background */
+  --mist: #e7efe4; /* quiet surfaces */
+  --muted: #4d6157; /* secondary text, 7:1 on paper */
+  --rule: #cfdcd0;
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', system-ui, sans-serif;
+  --font-text: 'Literata Variable', Georgia, 'Times New Roman', serif;
+  --step--1: 0.9rem;
+  --step-0: 1.125rem;
+  --step-1: 1.4rem;
+  --step-2: 1.85rem;
+  --step-3: clamp(2.2rem, 4.5vw, 3.1rem);
+  --step-4: clamp(2.6rem, 6.5vw, 4.9rem);
+
+  /* Layout */
+  --measure: 40rem;
+  --wide: 60rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --space-1: 0.5rem;
   --space-2: 1rem;
-  --space-3: 1.5rem;
-  --space-4: 2.5rem;
+  --space-3: 1.75rem;
+  --space-4: 3rem;
+  --space-5: clamp(3.5rem, 8vw, 6rem);
+  --radius: 1.25rem;
+
   color-scheme: light;
 }
 
@@ -21,23 +48,59 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--color-text);
-  background: var(--color-bg);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  line-height: 1.7;
+  color: var(--leaf);
+  background: var(--paper);
+  font-optical-sizing: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 760;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--step-3);
+}
+h2 {
+  font-size: var(--step-2);
+}
+h3 {
+  font-size: var(--step-1);
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
-  color: var(--color-accent);
-  text-underline-offset: 0.15em;
+  color: var(--couve);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 2px;
+  outline: 3px solid var(--couve);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 img {
@@ -45,29 +108,53 @@ img {
   height: auto;
 }
 
+/* Centered column that allows "wide" breakouts. */
 .container {
-  width: min(100% - 2 * var(--space-2), var(--measure));
+  width: min(100% - 2 * var(--gutter), var(--wide));
   margin-inline: auto;
 }
 
 .skip-link {
   position: absolute;
-  left: var(--space-1);
+  left: var(--space-2);
   top: -10rem;
   padding: var(--space-1) var(--space-2);
-  background: var(--color-bg);
-  border: 2px solid var(--color-accent);
+  background: var(--paper);
+  color: var(--leaf);
+  border: 2px solid var(--couve);
+  border-radius: 0.5rem;
   z-index: 10;
 }
 
 .skip-link:focus {
-  top: var(--space-1);
+  top: var(--space-2);
 }
 
+/* Category label: same treatment everywhere a category appears. */
+.category {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--beterraba);
+  text-decoration: none;
+  padding: 0.1rem 0.65rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+}
+
+.category:hover {
+  background: #f6e8ee;
+}
+
+/* Visible marker for copy the nutritionist still has to write. */
 .pending {
-  background: #fff4d6;
-  border: 1px dashed #9a6700;
-  padding: var(--space-1) var(--space-2);
+  background: #fff6dc;
+  border: 1.5px dashed #8a5a00;
+  border-radius: 0.75rem;
+  padding: var(--space-2);
+  color: #5c3d00;
+  font-size: var(--step--1);
 }
 
 @media (prefers-reduced-motion: reduce) {
