@@ -11,12 +11,22 @@ S0/S1: static site running LOCALLY. No domain, no cloud, no panel yet. See @docs
 - Docs and user-facing site copy: pt-BR.
 
 ## Stack
-- PROPOSED, not confirmed: static site generator (Astro suggested) + Markdown/MDX content + TypeScript.
-- Before writing code: enter plan mode, confirm the stack with the user, list trade-offs. Do not scaffold before approval.
+- APPROVED (S0): Astro 7 (static output) + TypeScript 6 + plain Markdown (`.md` only, no MDX). Node >= 22.23.4 (see `.nvmrc`).
+- TypeScript is pinned to ^6 because `@astrojs/check` does not support TS 7 yet.
+- Markdown uses the `unified()` processor from `@astrojs/markdown-remark` with `rehype-sanitize` (Astro 7 defaults to the Satteri processor, which does not run rehype plugins).
+- Layout: `content/` (posts + images, the only folder the S4 panel may write to) and `site/` (Astro project, scripts, tests).
+- Content schema (single source of truth): `site/src/content/post-schema.ts`. CI gate: `site/scripts/content-gate.ts`.
 - Never invent package names, versions, flags or APIs. If you cannot verify them (lockfile, docs, `npm view`), say so.
 
 ## Commands
-- Fill in after the stack is approved (dev, build, lint, typecheck, test). Keep this list accurate.
+Run from `site/`:
+- `npm ci` install (lockfile is authoritative)
+- `npm run dev` local dev server; `npm run build` static build to `site/dist/`; `npm run preview`
+- `npm run check` typecheck + content schema (`astro check`)
+- `npm run lint` ESLint + Prettier check; `npm run format` to fix formatting
+- `npm run validate:content` content gate (front matter schema, no raw HTML, link schemes, local images)
+- `npm test` Vitest (content gate tests, synthetic fixtures only)
+CI (`.github/workflows/ci.yml`) runs: ci, validate:content, check, lint, test, build. Actions pinned by SHA.
 
 ## Non-negotiable rules (each must be testable)
 1. Site is fully static. No server-side user data, no forms that collect personal data in S1.
