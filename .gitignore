@@ -1,11 +1,47 @@
+# Dependencies and build output
 node_modules/
 dist/
 .astro/
+.cache/
+tmp/
+
+# Environment and secrets (never commit; use Cloudflare/GitHub secrets)
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
 secrets/
 *.pem
 *.key
-.DS_Store
+*.p8
+*.p12
+*.pfx
+*private-key*
+
+# Cloudflare Wrangler local state (includes local D1 data)
+.wrangler/
+*.sqlite
+*.sqlite3
+*.db
+
+# Private reference material (contracts, evidence, screenshots with personal data)
+# stays outside this public repository; only the placeholder is tracked.
+docs/reference/*
+!docs/reference/.gitkeep
+
+# Tests and logs
 coverage/
+playwright-report/
+test-results/
+*.log
+npm-debug.log*
+
+# Local tool settings
+.claude/settings.local.json
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

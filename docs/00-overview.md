@@ -1,7 +1,7 @@
 # Visão geral: site
 
 ## Objetivo
-Site público do SOFTWARE NUTRI com blog de conteúdo educativo e dicas básicas de nutrição, escrito pela nutricionista (esposa do fundador, caso de uso e validadora clínica). Objetivo escolhido: **B**, conversão por autoridade e audiência (não venda direta).
+Site público do SOFTWARE NUTRI com blog de conteúdo educativo e dicas básicas de nutrição, escrito pela nutricionista responsável (autora e validadora do conteúdo). Objetivo escolhido: **B**, conversão por autoridade e audiência (não venda direta).
 
 ## Papéis LGPD
 - Plataforma é **controladora** dos dados do site público (visitas, eventual newsletter futura).
