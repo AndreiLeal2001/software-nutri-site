@@ -1,47 +1,59 @@
-# ADR-002: hospedagem do site e painel de conteúdo com Decap CMS
+# ADR-002: hospedagem do site e painel de conteúdo próprio
 
-Status: **proposto** (aguarda decisão do fundador). Data: 29/11/2026.
-Relacionada: ADR-001 (aciona o plano B previsto nela).
+Status: **aceito** em 29/11/2026. Detalha a ADR-001 (painel próprio baseado em Git).
 
 ## Contexto
-- **Escopo (decidido pelo fundador em 29/11/2026):** o blog é exclusivo da nutricionista e serve de portfólio do fundador. **Não será comercializado.** O produto comercial é o sistema clínico, em outra URL; o site só tem um link para ele (SITE-05). O site público não tem autenticação.
-- Consequência: a exigência de conta GitHub para a autora afeta **uma única pessoa interna**, não clientes. A objeção comercial a contas GitHub vale para o sistema clínico, não para este painel.
-- A nutricionista está escrevendo os posts e precisa publicá-los sem depender do desenvolvedor.
-- O painel exige estar acessível pela internet, com login: depende de hospedagem e domínio (antes previstos para a S2).
-- ADR-001 previa painel próprio (2–3 semanas parciais) com Decap CMS como plano B. Para uma única autora, um painel próprio é esforço desproporcional; o controle de qualidade já está no schema, no gate de CI e na revisão por PR.
-- Requisitos: SSEC-01 (headers), SSEC-04 (upload), SSEC-05 (MFA), SSEC-06 (menor privilégio, branch protection), SSEC-08 (origens separadas).
+- O blog é exclusivo da nutricionista e serve de portfólio do fundador. **Não é comercializado.** O produto comercial é o sistema clínico, em outra URL; o site só tem um link para ele (SITE-05). O site público não tem autenticação.
+- A autora precisa publicar sem depender do desenvolvedor e **sem conta no GitHub**.
+- O conteúdo não é dado sensível, mas o painel tem permissão de escrita no repositório: um painel comprometido publicaria conteúdo de saúde em nome de uma profissional com CRN. O login pode ser simples, não frouxo.
+- O repositório do site será **público** (portfólio e proteção de branch sem custo), após limpeza de `docs/`.
 
-## Decisão proposta
-1. **Hospedagem:** Cloudflare Pages para `www` (site) e `admin` (painel), projetos separados.
-2. **Painel:** Decap CMS com backend GitHub e **fluxo editorial** (cada post vira um PR; merge após CI verde e aprovação do fundador).
-3. **Login do painel:** conta GitHub da autora, com 2FA obrigatório. A troca OAuth roda em um handler mínimo (Cloudflare Worker), pois o backend GitHub do Decap não tem fluxo PKCE sem servidor documentado (existe para GitLab).
-4. **Fonte única do schema:** a configuração do Decap (`config.yml`) é **gerada** a partir de `site/src/content/post-schema.ts` no build; teste falha se divergir. O gate de CI continua sendo a autoridade final.
+## Decisão
+1. **Hospedagem:** Cloudflare Pages para `www` (site estático). Painel em `admin` (origem separada) rodando em **Cloudflare Workers** com banco **D1**.
+2. **Painel próprio** (Astro em modo servidor no Workers), reaproveitando `post-schema.ts` e `content-gate.ts` como fonte única de validação.
+3. **Rascunhos ficam no D1, nunca no Git.** Só conteúdo publicado vai para o repositório público.
+4. **Publicação automática:** "Publicar" cria branch e PR via **GitHub App** (permissão mínima, só este repositório); com CI verde, o merge é automático e o site é reconstruído.
+5. **Login:** senha (hash forte) + **TOTP** (RFC 6238, apps como Google ou Microsoft Authenticator) + códigos de recuperação. Sem cadastro público: convite de uso único gerado pelo SuperAdmin.
+6. **Perfis:**
 
-## Alternativas consideradas
-| Alternativa | Por que não (agora) |
+| Ação | SuperAdmin (fundador) | Admin (nutricionista) |
+|---|---|---|
+| Criar, editar, publicar, despublicar posts; enviar imagens | sim | sim |
+| Painel informativo (posts, imagens, armazenamento, últimas publicações) | sim | sim |
+| Gerenciar usuários, resetar MFA, revogar sessões | sim | não |
+| Modo manutenção (tirar o site do ar) e reverter publicação | sim | não |
+| Log de auditoria | completo | só as próprias ações |
+
+7. **Painel informativo sem acesso à cobrança:** mostra só métricas de uso derivadas do próprio painel e do repositório. Nenhuma chave de API de cobrança no painel; custos são vistos direto na conta da Cloudflare.
+
+## Controles de segurança
+| Tema | Controle |
 |---|---|
-| Painel próprio (ADR-001 original) | 2–3 semanas para uma usuária; mais superfície de segurança para manter |
-| Firebase Hosting | Atende; empate técnico. Tráfego gratuito de 10 GB/mês com excedente a US$ 0,15/GB; funções exigem plano Blaze (pague pelo uso) |
-| Edição direta no GitHub web | Zero código, mas exige Markdown e front matter à mão. Serve como **ponte** até o painel existir |
-| Decap Turbo (hospedado) | Remove o handler OAuth, mas adiciona terceiro com acesso ao repositório |
+| Senha | Hash forte; função exata (PBKDF2 nativo do runtime ou Argon2 em WebAssembly) confirmada para o Workers na implementação |
+| TOTP | 6 dígitos, 30 s, tolerância de ±1 janela, bloqueio de reuso do mesmo código; segredo cifrado (AES-GCM) com chave em secret do Worker |
+| Recuperação | 10 códigos de uso único guardados como hash; sem e-mail: o SuperAdmin reseta via CLI |
+| Sessão | Cookie `__Host-`, `HttpOnly`, `Secure`, `SameSite=Strict`; ociosidade 30 min, máximo 12 h; id aleatório guardado como hash; revogável |
+| Abuso | Limite de tentativas por IP e por conta, bloqueio progressivo, erros genéricos |
+| CSRF | `SameSite=Strict` + verificação de `Origin` + token nas ações que alteram estado |
+| Autorização | Checagem de perfil no servidor em toda rota; nada decidido só na interface |
+| Upload | Tipo real pelo conteúdo (jpg, png, webp, avif), limite de tamanho, nome gerado; EXIF removido no CI (o runtime de borda não tem biblioteca de imagem) |
+| Publicação automática | Gate de CI barra conteúdo inválido; todo merge notifica o dono do repositório; SuperAdmin reverte em um clique; auditoria registra quem publicou |
+| Segredos | Chave privada da GitHub App e chaves de cifragem só em secrets do Worker; nunca no repositório |
+| Headers | CSP restritiva, `X-Frame-Options: DENY`, `noindex` no `admin` |
+| Repositório público | CI de PRs de forks exige aprovação; workflows de PR sem secrets; deploy só em push na `main` |
+
+## Alternativas descartadas
+| Alternativa | Motivo |
+|---|---|
+| Decap CMS com backend GitHub | Exige conta GitHub da autora |
+| Repositório privado + plano pago do GitHub | Custo recorrente; perde o valor de portfólio |
+| Login pelo provedor de identidade do sistema clínico | Acopla o site ao produto comercial e depende da F0 |
 
 ## Consequências
-- **Custo:** Cloudflare Pages no plano gratuito (banda e requisições estáticas ilimitadas, 500 builds/mês, `_headers` para CSP/HSTS). Worker de OAuth dentro da cota gratuita (a confirmar). Domínio próprio: custo anual.
-- **Segurança:**
-  - Segredo do OAuth App apenas no ambiente do Worker; nunca no repositório.
-  - CSP restritiva no `admin`; Decap empacotado no nosso build (sem script de CDN de terceiros).
-  - Headers do `_headers` não se aplicam a respostas geradas por funções: o Worker define seus próprios headers.
-  - Uploads: só jpg/png/webp/avif, limite de tamanho, EXIF removido em passo de CI; o gate rejeita o resto.
-- **Bloqueante — proteção da `main`:** com repositório **privado** no GitHub Free, regras de proteção de branch não ficam disponíveis (a confirmar no plano da conta). Sem elas, a permissão de escrita da autora permitiria push direto na `main`. Saídas: (a) plano pago do GitHub; (b) tornar o repositório do site público (o conteúdo já é público). **Decisão do fundador.**
-- **Dependência:** Decap CMS (MIT, versão 3.18.0 publicada em nov/2026). Plano de saída: o conteúdo é Markdown no Git; trocar o editor não afeta o site.
-
-## Pontos a confirmar na implementação
-- Cota gratuita e limites atuais do Cloudflare Workers.
-- API do Decap 3.x para fluxo editorial e mídia no backend GitHub.
-- Plano do GitHub e visibilidade do repositório.
+- **Custo:** ~US$ 0 nas cotas gratuitas de Pages, Workers e D1 (limites atuais a confirmar na implementação). Domínio: custo anual.
+- **Esforço:** 2–3 semanas parciais (limite da ADR-001), em três entregas com PR: (1) login com MFA e perfis; (2) editor, rascunhos no D1 e integração com a GitHub App; (3) upload, pré-visualização e painel informativo.
+- **Pendências do fundador:** domínio; criar a GitHub App (passo a passo fornecido); habilitar proteção da `main` e auto-merge após o repositório ficar público.
 
 ## Fontes
 - Cloudflare Pages: https://pages.cloudflare.com/ · limites: https://developers.cloudflare.com/pages/platform/limits · headers: https://developers.cloudflare.com/pages/configuration/headers/
-- Firebase pricing plans: https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
-- Decap backends: https://decapcms.org/docs/backends-overview/ · GitHub backend: https://decapcms.org/docs/github-backend/ · GitLab PKCE: https://decapcms.org/docs/gitlab-backend/
-- GitHub, PKCE para OAuth apps: https://github.com/orgs/community/discussions/15752
+- TOTP: RFC 6238 (https://www.rfc-editor.org/rfc/rfc6238)

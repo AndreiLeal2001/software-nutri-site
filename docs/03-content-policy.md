@@ -7,10 +7,10 @@ Conteúdo de saúde é YMYL: exige confiança e rastreabilidade.
 2. Assinado com **nome + CRN**; data de publicação e data de revisão.
 3. **Referências obrigatórias** (lista não vazia), preferindo fontes primárias/diretrizes.
 4. Sem depoimentos de pacientes, sem fotos de antes/depois, sem promessas de resultado.
-5. Valores nutricionais citados com **fonte obrigatória** (tabela + versão). Tabelas confirmadas pelo fundador como de uso comercial gratuito com citação; arquivar a evidência dessa confirmação em `docs/reference/`.
+5. Valores nutricionais citados com **fonte obrigatória** (tabela + versão). Licença de uso das tabelas verificada; a evidência fica arquivada fora deste repositório público.
 6. Nenhum dado pessoal de paciente, nem anonimizado de forma frágil.
 7. Toda peça passa pela validação da nutricionista antes de `published`.
 
 ## Pendente (não assumir)
-- Normas do CFN sobre publicidade/divulgação por nutricionistas: **não verificadas**. Confirmar com a orientação jurídica/conselho antes da publicação.
+- Conformidade com as normas do CFN sobre publicidade/divulgação por nutricionistas: revisar antes da publicação.
 - Disclaimer final redigido pela nutricionista.

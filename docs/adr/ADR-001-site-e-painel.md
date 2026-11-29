@@ -1,6 +1,6 @@
 # ADR-001: site estático + painel de conteúdo baseado em Git
 
-Status: aceito (abordagem); detalhes de implementação a confirmar.
+Status: aceito (abordagem); implementação detalhada na ADR-002.
 
 ## Contexto
 A nutricionista precisa adicionar/remover/editar textos mantendo o layout. O fundador prefere autoria própria usando Git/VS Code e GitHub. Conteúdo é YMYL.
