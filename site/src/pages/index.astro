@@ -1,18 +1,25 @@
 ---
-// S0 placeholder. Real pages arrive in S1.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getPublishedPosts } from '../lib/content.ts';
+import { PENDING, SITE_NAME } from '../lib/site.ts';
+
+const recent = (await getPublishedPosts()).slice(0, 3);
 ---
 
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Software Nutri</title>
-  </head>
-  <body>
-    <main>
-      <h1>Software Nutri</h1>
-      <p>Site em construção.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout title={SITE_NAME} description="Conteúdo educativo sobre nutrição, escrito por nutricionista.">
+  <h1>{SITE_NAME}</h1>
+  <section aria-labelledby="apresentacao">
+    <h2 id="apresentacao">Apresentação</h2>
+    <p class="pending">{PENDING('apresentação da profissional (SITE-01), redigida pela nutricionista')}</p>
+  </section>
+  <section aria-labelledby="recentes">
+    <h2 id="recentes">Posts recentes</h2>
+    <PostList posts={recent} headingLevel="h3" />
+    {recent.length > 0 && (
+      <p>
+        <a href="/blog/">Ver todos os posts</a>
+      </p>
+    )}
+  </section>
+</BaseLayout>

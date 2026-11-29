@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORY_LABELS } from '../content/post-schema.ts';
+import { formatDate, isoDate } from '../lib/posts.ts';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  headingLevel?: 'h2' | 'h3' | undefined;
+}
+
+const { post, headingLevel: Heading = 'h2' } = Astro.props;
+const { title, summary, category, publishedAt } = post.data;
+---
+
+<article class="post-card">
+  <Heading>
+    <a href={`/blog/${post.id}/`}>{title}</a>
+  </Heading>
+  <p class="meta">
+    <time datetime={isoDate(publishedAt)}>{formatDate(publishedAt)}</time>
+    {' · '}
+    <a href={`/blog/categorias/${category}/`}>{CATEGORY_LABELS[category]}</a>
+  </p>
+  <p>{summary}</p>
+</article>
+
+<style>
+  .post-card {
+    padding-block: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .post-card :is(h2, h3) {
+    margin-block: 0 var(--space-1);
+    line-height: 1.3;
+  }
+  .meta {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+</style>

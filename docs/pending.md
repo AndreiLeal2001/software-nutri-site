@@ -4,7 +4,9 @@
 - [ ] Lista fechada de categorias (nutricionista). Hoje: só `geral`.
 - [ ] Formato do CRN (validação hoje é permissiva, só exige texto não vazio).
 - [ ] Normas do CFN sobre publicidade: verificar.
-- [ ] Disclaimer padrão redigido pela nutricionista.
+- [ ] Disclaimer padrão redigido pela nutricionista (hoje: texto provisório com marcador `[PENDENTE]` em `site/src/lib/site.ts`).
+- [ ] Textos da apresentação (home) e da página Sobre (marcadores `[PENDENTE]`).
+- [ ] 2–3 posts reais validados pela nutricionista (critério de pronto da S1).
 - [ ] Layout de referência (inspiração: site da Giulia Celli, sem copiar): definir identidade visual própria.
 - [ ] Arquivar evidência de que as tabelas nutricionais permitem uso comercial com citação.
 - [ ] WhatsApp direct link: entra ou não?

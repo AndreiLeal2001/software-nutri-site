@@ -1,0 +1,28 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { CATEGORY_LABELS } from '../../../content/post-schema.ts';
+import { getPublishedPosts } from '../../../lib/content.ts';
+import { categoriesInUse } from '../../../lib/posts.ts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  // Only categories with published posts get a page (no empty pages).
+  return categoriesInUse(posts).map((category) => ({
+    params: { category },
+    props: { category, posts: posts.filter((p) => p.data.category === category) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { category, posts } = Astro.props;
+const label = CATEGORY_LABELS[category];
+---
+
+<BaseLayout title={`Categoria: ${label}`} description={`Posts da categoria ${label}.`}>
+  <h1>Categoria: {label}</h1>
+  <p>
+    <a href="/blog/">Todos os posts</a>
+  </p>
+  <PostList posts={posts} />
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import References from '../../components/References.astro';
+import { CATEGORY_LABELS } from '../../content/post-schema.ts';
+import { getPublishedPosts } from '../../lib/content.ts';
+import { formatDate, isoDate } from '../../lib/posts.ts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { title, summary, cover, author, category, publishedAt, reviewedAt, references } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={title} description={summary}>
+  <article>
+    <header>
+      <p class="category">
+        <a href={`/blog/categorias/${category}/`}>{CATEGORY_LABELS[category]}</a>
+      </p>
+      <h1>{title}</h1>
+      <p class="summary">{summary}</p>
+      <p class="byline">
+        Por {author.name} (<abbr title="Conselho Regional de Nutricionistas">CRN</abbr>: {author.crn})
+      </p>
+      <p class="dates">
+        Publicado em <time datetime={isoDate(publishedAt)}>{formatDate(publishedAt)}</time>. Revisado em{' '}
+        <time datetime={isoDate(reviewedAt)}>{formatDate(reviewedAt)}</time>.
+      </p>
+    </header>
+    <Image
+      src={cover.src}
+      alt={cover.alt}
+      widths={[480, 768, 1200]}
+      sizes="(min-width: 42rem) 42rem, 100vw"
+    />
+    <Disclaimer />
+    <div class="post-body">
+      <Content />
+    </div>
+    <References references={references} />
+  </article>
+</BaseLayout>
+
+<style>
+  .category,
+  .byline,
+  .dates {
+    color: var(--color-muted);
+    margin-block: 0 var(--space-1);
+  }
+  .summary {
+    font-size: 1.15rem;
+  }
+  h1 {
+    line-height: 1.2;
+    margin-block: var(--space-1);
+  }
+</style>
