@@ -13,7 +13,10 @@
 - [ ] WhatsApp direct link: entra ou não?
 - [x] Decidir ADR-002: painel próprio em Workers + D1, publicação automática, perfis SuperAdmin e Admin.
 - [x] Tornar o repositório público após o merge da limpeza de `docs/` (histórico do Git aceito como está).
-- [ ] Após público: proteção da `main`, auto-merge, aprovação de CI para PRs de forks, secret scanning e push protection.
-- [ ] `css-what` vulnerável via `astro > svgo` (moderada, só em build): aguardar versão corrigida do `svgo`. Não usar `npm audit fix --force` (faria downgrade do Astro).
+- [x] Após público: regra `protect-main` (PR + check `site`, sem force push nem exclusão), Dependabot alerts e security updates, reporte privado de vulnerabilidades.
+- [x] Após público: secret scanning e push protection (verificado em 22/12/2026: ativos).
+- [x] Após público: aprovação de CI para PRs de forks e `GITHUB_TOKEN` somente leitura (confirmado pelo fundador em 22/12/2026).
+- [ ] Auto-merge do repositório: ativar na S4, junto com o painel (ADR-002).
+- [ ] `css-what` (moderada) e `domutils` (alta) vulneráveis via `astro > svgo > css-select@6`: aguardar correção upstream. Não alcançável hoje: o site não importa SVG nem configura o otimizador SVG do Astro. Reavaliar se isso mudar. Não usar `npm audit fix --force` (faria downgrade do Astro).
 - [ ] Criar a GitHub App do painel (permissão mínima, só este repositório).
 - [ ] Domínio.
