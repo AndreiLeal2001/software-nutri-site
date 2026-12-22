@@ -9,9 +9,10 @@
 | Painel | Próprio, baseado em Git (GitHub) | decidido |
 | Ordem | Site antes do painel | decidido |
 | Execução inicial | Local; domínio e nuvem depois | decidido |
-| Painel: implementação | Workers + D1, senha + TOTP, rascunhos no D1, publicação automática via GitHub App após CI verde | decidido (ADR-002) |
-| Perfis do painel | SuperAdmin (fundador: usuários, manutenção, reversão) e Admin (nutricionista: conteúdo e painel informativo) | decidido (ADR-002) |
-| Custos no painel | Só métricas informativas de uso; sem acesso à cobrança | decidido (ADR-002) |
+| Painel: implementação | Workers + D1, login via Cloudflare Access, kanban, rascunhos no D1, publicação automática via GitHub App após CI verde | decidido (ADR-002, ADR-003) |
+| Perfis do painel | Perfil único na primeira versão; SuperAdmin/Admin adiados | decidido (ADR-003) |
+| Ordem | Painel local (P0, P1) antes da S2; publicação e login depois | decidido (ADR-003) |
+| Custos no painel | Painel de métricas adiado; sem acesso à cobrança | decidido (ADR-003) |
 | Visibilidade do repositório | Público, após limpeza de `docs/`; histórico do Git mantido como está (risco avaliado como baixo) | decidido |
 | Gerador estático | Astro 7 + TypeScript 6 + Markdown puro (sem MDX) | decidido (S0) |
 | Estrutura | `content/` na raiz (único alvo do painel) + `site/` (projeto Astro) | decidido (S0) |
