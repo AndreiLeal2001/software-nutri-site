@@ -1,0 +1,31 @@
+---
+import { env } from 'cloudflare:workers';
+import Panel from '../layouts/Panel.astro';
+import { getAuthor } from '../lib/store.ts';
+
+const author = await getAuthor(env.DB);
+---
+
+<Panel title="Dados da autora" current="author">
+  <form id="author" class="narrow">
+    <h1>Dados da autora</h1>
+    <p class="muted">
+      Aparecem na assinatura de todos os posts. Posts já aprovados mantêm os dados da época.
+    </p>
+    <div class="field">
+      <label for="name">Nome profissional</label>
+      <input id="name" name="name" required maxlength="120" value={author.name} autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="crn">CRN</label>
+      <input id="crn" name="crn" required maxlength="30" value={author.crn} autocomplete="off" />
+      <span class="muted small">Escreva como deve aparecer no site, com região e número.</span>
+    </div>
+    <button class="primary" type="submit">
+      Salvar
+    </button>
+    <p id="message" role="status"></p>
+  </form>
+</Panel>
+
+<script src="../scripts/author.ts"></script>

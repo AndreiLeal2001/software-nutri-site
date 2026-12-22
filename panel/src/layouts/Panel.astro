@@ -1,0 +1,41 @@
+---
+import '../styles/panel.css';
+
+interface Props {
+  title: string;
+  current?: 'board' | 'author';
+}
+const { title, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title} | Painel do blog</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">
+      Pular para o conteúdo
+    </a>
+    <header class="bar">
+      <div>
+        <strong>Painel do blog</strong>
+        <nav aria-label="Principal" class="actions">
+          <a href="/" aria-current={current === 'board' ? 'page' : undefined}>
+            Quadro
+          </a>
+          <a href="/autora" aria-current={current === 'author' ? 'page' : undefined}>
+            Dados da autora
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo">
+      <slot />
+    </main>
+  </body>
+</html>
