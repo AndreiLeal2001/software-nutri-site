@@ -49,7 +49,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: panel/package-lock.json
+          cache-dependency-path: |
+            panel/package-lock.json
+            site/package-lock.json
+      # The panel imports the content schema and body rules from site/.
+      - run: npm ci --prefix ../site
       - run: npm ci
       - run: npm run check
       - run: npm run lint

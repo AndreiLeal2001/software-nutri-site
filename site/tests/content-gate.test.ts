@@ -69,6 +69,20 @@ describe('content gate', () => {
     },
   );
 
+  it('rejects incomplete links, bare e-mails and images without a description', () => {
+    writePost(
+      'post.md',
+      FRONT,
+      '[a](www.example.org)\n\n[b](https://)\n\nx@example.org\n\n![](../images/capa.png)\n\n[ok](/blog/x/)\n',
+    );
+    const found = messages().join('\n');
+    expect(found).toContain('"www.example.org" needs a full address');
+    expect(found).toContain('"https://" needs a full address');
+    expect(found).toContain('link scheme "mailto:" is not allowed');
+    expect(found).toContain('images need a description');
+    expect(messages()).toHaveLength(4);
+  });
+
   it('rejects unsafe reference-style link definitions', () => {
     writePost('def-ruim.md', FRONT, '[clique][x]\n\n[x]: javascript:alert(1)\n');
     expect(messages().join('\n')).toMatch(/link scheme "javascript:"/);

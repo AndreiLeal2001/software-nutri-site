@@ -1,17 +1,121 @@
 ---
 import { env } from 'cloudflare:workers';
+import { CATEGORY_LABELS, type PostCategory } from '../../../site/src/content/post-schema.ts';
+import ApproveDialog from '../components/ApproveDialog.astro';
+import Panel from '../layouts/Panel.astro';
+import { formatDate, todayInSaoPaulo } from '../lib/dates.ts';
+import type { Post } from '../lib/post.ts';
+import { getAuthor, imageIdsByPost, listPosts } from '../lib/store.ts';
+import { pendingItems } from '../lib/validation.ts';
+import { allowedMoves, canEdit, COLUMNS, statusLabel } from '../lib/workflow.ts';
 
-const row = await env.DB.prepare('SELECT count(*) AS total FROM posts').first<{ total: number }>();
+const today = todayInSaoPaulo();
+const [posts, author, images] = await Promise.all([
+  listPosts(env.DB),
+  getAuthor(env.DB),
+  imageIdsByPost(env.DB),
+]);
+const pendingCount = (post: Post) =>
+  canEdit(post.status) ? pendingItems(post, author, images.get(post.id) ?? new Set(), today).length : 0;
+const authorMissing = author.name === '' || author.crn === '';
 ---
 
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Painel do blog</title>
-  </head>
-  <body>
-    <h1>Painel do blog</h1>
-    <p>Base instalada. Posts no banco local: {row?.total ?? 0}.</p>
-  </body>
-</html>
+<Panel title="Quadro" current="board">
+  <div class="head">
+    <h1>Quadro de posts</h1>
+    <button class="primary" id="new-post" type="button">
+      Novo post
+    </button>
+  </div>
+  <p class="note">
+    Modo de teste: aprovar um post ainda não o coloca no site. A publicação automática entra na próxima etapa.
+  </p>
+  {authorMissing && (
+    <p class="note">
+      Antes de aprovar o primeiro post, preencha nome e CRN em <a href="/autora">Dados da autora</a>.
+    </p>
+  )}
+  <p id="message" role="status"></p>
+
+  <div class="board">
+    {COLUMNS.map((column) => {
+      const cards = posts.filter((p) => p.status === column.status);
+      return (
+        <section class="column" data-status={column.status} aria-labelledby={`col-${column.status}`}>
+          <h2 id={`col-${column.status}`}>
+            {column.label} <span class="muted">{cards.length}</span>
+          </h2>
+          <p class="muted small">{column.hint}</p>
+          <ul class="cards">
+            {cards.map((post) => {
+              const pending = pendingCount(post);
+              const overdue =
+                post.status === 'published' && post.nextReviewOn !== null && post.nextReviewOn <= today;
+              return (
+                <li
+                  class="card"
+                  draggable="true"
+                  data-id={post.id}
+                  data-version={post.version}
+                  data-moves={allowedMoves(post.status).join(' ')}
+                  data-pending={pending}
+                >
+                  <h3>
+                    <a href={`/posts/${post.id}`} draggable="false">
+                      {post.title}
+                    </a>
+                  </h3>
+                  <p class="muted small">
+                    {CATEGORY_LABELS[post.category as PostCategory] ?? post.category} · alterado em{' '}
+                    {formatDate(todayInSaoPaulo(new Date(post.updatedAt)))}
+                  </p>
+                  {pending > 0 && (
+                    <p class="flag small">
+                      {pending === 1 ? 'Falta 1 item' : `Faltam ${pending} itens`} para publicar
+                    </p>
+                  )}
+                  {pending === 0 && canEdit(post.status) && <p class="good small">Pronto para publicar</p>}
+                  {canEdit(post.status) && post.liveRevisionId !== null && (
+                    <p class="muted small">Nova versão. A anterior continua aprovada.</p>
+                  )}
+                  {overdue && <p class="flag small">Revisão vencida</p>}
+                  <div class="moves" role="group" aria-label={`Mover “${post.title}” para`}>
+                    <span class="small muted">Mover para</span>
+                    {allowedMoves(post.status).map((to) => (
+                      <button type="button" class="move" data-to={to}>
+                        {statusLabel(to)}
+                      </button>
+                    ))}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      );
+    })}
+  </div>
+
+  <dialog id="create" aria-labelledby="create-title">
+    <form>
+      <h2 id="create-title">Novo post</h2>
+      <div class="field">
+        <label for="new-title">Título</label>
+        <input id="new-title" name="title" required maxlength="200" autocomplete="off" />
+        <span class="muted small">Pode ser provisório. Você muda depois.</span>
+      </div>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button class="primary" type="submit">
+          Criar rascunho
+        </button>
+        <button type="button" id="create-cancel">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </dialog>
+  <ApproveDialog />
+</Panel>
+
+<script src="../scripts/board.ts"></script>

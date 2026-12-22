@@ -16,7 +16,7 @@ S1: static site running LOCALLY, waiting for content. S4 panel started early, lo
 - Markdown uses the `unified()` processor from `@astrojs/markdown-remark` with `rehype-sanitize` (Astro 7 defaults to the Satteri processor, which does not run rehype plugins).
 - Layout: `content/` (posts + images, the only folder the S4 panel may write to) and `site/` (Astro project, scripts, tests).
 - `panel/`: content panel, separate npm package: Astro 7 (server output) on Cloudflare Workers + D1, `@astrojs/cloudflare` 15 and the `cf` CLI (not wrangler). Tests run against a real local D1 through Miniflare 5.
-- Content schema (single source of truth): `site/src/content/post-schema.ts`. CI gate: `site/scripts/content-gate.ts`.
+- Content schema (single source of truth): `site/src/content/post-schema.ts`. Markdown body rules: `site/src/content/body-rules.ts`. CI gate: `site/scripts/content-gate.ts`. Site gate and panel must share both, never duplicate them.
 - Never invent package names, versions, flags or APIs. If you cannot verify them (lockfile, docs, `npm view`), say so.
 
 ## Commands
@@ -27,7 +27,7 @@ Run from `site/`:
 - `npm run lint` ESLint + Prettier check; `npm run format` to fix formatting
 - `npm run validate:content` content gate (front matter schema, no raw HTML, link schemes, local images)
 - `npm test` Vitest: content gate, post helpers, and a real build against synthetic fixtures (`tests/fixtures/content`, via `CONTENT_DIR`) asserting routes, metadata, no JS, no external resources and no broken links
-Panel, run from `panel/`: `npm ci`, `npm run dev` (applies local migrations, serves http://localhost:4322), `npm run check`, `npm run lint`, `npm test`, `npm run build`.
+Panel, run from `panel/` (needs `npm ci` in `site/` too: it imports the schema and body rules from there): `npm ci`, `npm run dev` (applies local migrations, serves http://localhost:4322), `npm run check`, `npm run lint`, `npm test`, `npm run build`.
 CI (`.github/workflows/ci.yml`) runs: ci, validate:content, check, lint, test, build. Actions pinned by SHA.
 
 ## Non-negotiable rules (each must be testable)

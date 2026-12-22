@@ -1,0 +1,28 @@
+---
+// Shared by the board and the editor. Behavior lives in src/scripts/api.ts (confirmApproval).
+---
+
+<dialog id="approve" aria-labelledby="approve-title">
+  <form method="dialog">
+    <h2 id="approve-title">Publicar este post?</h2>
+    <p>Confirme antes de aprovar. A versão fica registrada com seu usuário e a data de hoje.</p>
+    <label class="check">
+      <input type="checkbox" required /> Conferi o texto e as referências.
+    </label>
+    <label class="check">
+      <input type="checkbox" required /> Não há prescrição individual, promessa de resultado nem dado de
+      paciente.
+    </label>
+    <label class="check">
+      <input type="checkbox" required /> As imagens são minhas ou têm licença de uso.
+    </label>
+    <div class="actions">
+      <button class="primary" value="ok">
+        Aprovar e publicar
+      </button>
+      <button value="cancel" formnovalidate>
+        Cancelar
+      </button>
+    </div>
+  </form>
+</dialog>
