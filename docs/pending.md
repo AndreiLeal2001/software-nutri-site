@@ -19,6 +19,9 @@
 - [ ] Auto-merge do repositório: ativar na S4, junto com o painel (ADR-002).
 - [ ] `css-what` (moderada) e `domutils` (alta) vulneráveis via `astro > svgo > css-select@6`: aguardar correção upstream. Não alcançável hoje: o site não importa SVG nem configura o otimizador SVG do Astro. Reavaliar se isso mudar. Não usar `npm audit fix --force` (faria downgrade do Astro).
 - [ ] Tornar o check `panel` obrigatório na regra `protect-main`.
+- [ ] Painel: a nutricionista testar o quadro e o editor (P1).
+- [ ] Painel: testar envio de foto a partir de um iPhone real (P3).
+- [ ] P3: manter a verificação de `Origin` no caminho de produção ao ligar o Access.
 - [ ] P2: testar `require_extra_approval_for_unattributed_changes` com o merge automático.
 - [ ] P3: confirmar exigência de cartão no Zero Trust e medir CPU do Worker.
 - [ ] Criar a GitHub App do painel (permissão mínima, só este repositório).
