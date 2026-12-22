@@ -8,7 +8,7 @@ export interface TestDb {
 
 /** Splits a migration into statements; triggers (BEGIN ... END;) stay whole. */
 function statements(sql: string): string[] {
-  const clean = sql.replace(/^--.*$/gm, '');
+  const clean = sql.replace(/^\s*--.*$/gm, '');
   return (clean.match(/\s*CREATE TRIGGER[\s\S]*?END;|[^;]+;/g) ?? []).map((s) => s.trim()).filter(Boolean);
 }
 
