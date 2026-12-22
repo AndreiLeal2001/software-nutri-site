@@ -12,7 +12,8 @@
 - [ ] Arquivar (fora deste repositório) a evidência de licença das tabelas nutricionais.
 - [ ] WhatsApp direct link: entra ou não?
 - [x] Decidir ADR-002: painel próprio em Workers + D1, publicação automática, perfis SuperAdmin e Admin.
-- [ ] Tornar o repositório público após o merge da limpeza de `docs/` (histórico do Git aceito como está).
+- [x] Tornar o repositório público após o merge da limpeza de `docs/` (histórico do Git aceito como está).
 - [ ] Após público: proteção da `main`, auto-merge, aprovação de CI para PRs de forks, secret scanning e push protection.
+- [ ] `css-what` vulnerável via `astro > svgo` (moderada, só em build): aguardar versão corrigida do `svgo`. Não usar `npm audit fix --force` (faria downgrade do Astro).
 - [ ] Criar a GitHub App do painel (permissão mínima, só este repositório).
 - [ ] Domínio.
