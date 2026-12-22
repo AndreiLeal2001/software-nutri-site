@@ -1,12 +1,12 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import type { Nodes, Root } from 'mdast';
-import remarkParse from 'remark-parse';
-import { unified } from 'unified';
 import { parse as parseYaml } from 'yaml';
 import { z } from 'astro/zod';
+import { checkBody, urlScheme, type BodyIssue } from '../src/content/body-rules.ts';
 import { createPostSchema } from '../src/content/post-schema.ts';
+
+export { urlScheme };
 
 export interface ContentIssue {
   file: string;
@@ -15,30 +15,9 @@ export interface ContentIssue {
 
 const SLUG_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
-const ALLOWED_LINK_SCHEMES = new Set(['http', 'https']);
 const FRONT_MATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
 
 const gateSchema = createPostSchema(z.string().trim().min(1));
-
-/** Returns the lowercase scheme, `''` for relative URLs, or `'//'` for protocol-relative ones. */
-export function urlScheme(rawUrl: string): string {
-  // Browsers ignore ASCII whitespace/control chars inside schemes ("java\tscript:").
-  const url = [...rawUrl]
-    .filter((ch) => {
-      const code = ch.charCodeAt(0);
-      return code > 0x20 && code !== 0x7f;
-    })
-    .join('')
-    .toLowerCase();
-  if (url.startsWith('//') || url.startsWith('\\\\')) return '//';
-  const match = /^([a-z][a-z0-9+.-]*):/.exec(url);
-  return match?.[1] ?? '';
-}
-
-function walk(node: Nodes, visit: (n: Nodes) => void): void {
-  visit(node);
-  if ('children' in node) for (const child of node.children) walk(child, visit);
-}
 
 function isInside(parent: string, child: string): boolean {
   const rel = path.relative(parent, child);
@@ -56,6 +35,25 @@ function checkImage(src: string, postDir: string, contentRoot: string): string |
   }
   if (!existsSync(resolved) || !statSync(resolved).isFile()) return `image not found: "${src}"`;
   return null;
+}
+
+function describe(issue: BodyIssue): string {
+  switch (issue.code) {
+    case 'html':
+      return 'raw HTML is not allowed';
+    case 'protocol-relative-link':
+      return 'protocol-relative links are not allowed';
+    case 'link-scheme':
+      return `link scheme "${issue.scheme}:" is not allowed`;
+    case 'link-invalid':
+      return `link "${issue.url}" needs a full address, a site path starting with "/" or an anchor`;
+    case 'image-alt':
+      return 'images need a description: ![description](path)';
+    case 'image-reference':
+      return 'reference-style images are not allowed; use ![alt](path)';
+    case 'image':
+      return issue.message;
+  }
 }
 
 export function checkPost(filePath: string, source: string, contentRoot: string): ContentIssue[] {
@@ -92,35 +90,9 @@ export function checkPost(filePath: string, source: string, contentRoot: string)
     if (err) add(`cover.src: ${err}`);
   }
 
-  const tree = unified().use(remarkParse).parse(body) as Root;
-  walk(tree, (node) => {
-    const line = node.position?.start.line;
-    const at = line === undefined ? '' : ` (body line ${line})`;
-    switch (node.type) {
-      case 'html':
-        add(`raw HTML is not allowed${at}`);
-        break;
-      case 'link':
-      case 'definition': {
-        const scheme = urlScheme(node.url);
-        if (scheme === '//') add(`protocol-relative links are not allowed${at}`);
-        else if (scheme !== '' && !ALLOWED_LINK_SCHEMES.has(scheme)) {
-          add(`link scheme "${scheme}:" is not allowed${at}`);
-        }
-        break;
-      }
-      case 'image': {
-        const err = checkImage(node.url, path.dirname(filePath), contentRoot);
-        if (err) add(`${err}${at}`);
-        break;
-      }
-      case 'imageReference':
-        add(`reference-style images are not allowed; use ![alt](path)${at}`);
-        break;
-      default:
-        break;
-    }
-  });
+  for (const issue of checkBody(body, (src) => checkImage(src, path.dirname(filePath), contentRoot))) {
+    add(`${describe(issue)}${issue.line === undefined ? '' : ` (body line ${issue.line})`}`);
+  }
 
   return issues;
 }
