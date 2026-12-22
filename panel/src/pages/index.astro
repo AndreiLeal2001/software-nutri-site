@@ -1,0 +1,17 @@
+---
+import { env } from 'cloudflare:workers';
+
+const row = await env.DB.prepare('SELECT count(*) AS total FROM posts').first<{ total: number }>();
+---
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Painel do blog</title>
+  </head>
+  <body>
+    <h1>Painel do blog</h1>
+    <p>Base instalada. Posts no banco local: {row?.total ?? 0}.</p>
+  </body>
+</html>

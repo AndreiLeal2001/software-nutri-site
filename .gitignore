@@ -45,3 +45,6 @@ npm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Cloudflare cf CLI local state, build output and generated types
+.cloudflare/
