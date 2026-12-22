@@ -4,7 +4,7 @@ Public blog/site of SOFTWARE NUTRI (educational nutrition content, authored by a
 This repo holds NO clinical system code and NO patient data. The clinical app lives in the `software-nutri` repo.
 
 ## Current phase
-S0/S1: static site running LOCALLY. No domain, no cloud, no panel yet. See @docs/05-roadmap.md.
+S1: static site running LOCALLY, waiting for content. S4 panel started early, local only (P0/P1, ADR-003). No domain, no cloud yet. See @docs/05-roadmap.md.
 
 ## Language
 - Code, identifiers, schemas, commit messages: English.
@@ -15,6 +15,7 @@ S0/S1: static site running LOCALLY. No domain, no cloud, no panel yet. See @docs
 - TypeScript is pinned to ^6 because `@astrojs/check` does not support TS 7 yet.
 - Markdown uses the `unified()` processor from `@astrojs/markdown-remark` with `rehype-sanitize` (Astro 7 defaults to the Satteri processor, which does not run rehype plugins).
 - Layout: `content/` (posts + images, the only folder the S4 panel may write to) and `site/` (Astro project, scripts, tests).
+- `panel/`: content panel, separate npm package: Astro 7 (server output) on Cloudflare Workers + D1, `@astrojs/cloudflare` 15 and the `cf` CLI (not wrangler). Tests run against a real local D1 through Miniflare 5.
 - Content schema (single source of truth): `site/src/content/post-schema.ts`. CI gate: `site/scripts/content-gate.ts`.
 - Never invent package names, versions, flags or APIs. If you cannot verify them (lockfile, docs, `npm view`), say so.
 
@@ -26,6 +27,7 @@ Run from `site/`:
 - `npm run lint` ESLint + Prettier check; `npm run format` to fix formatting
 - `npm run validate:content` content gate (front matter schema, no raw HTML, link schemes, local images)
 - `npm test` Vitest: content gate, post helpers, and a real build against synthetic fixtures (`tests/fixtures/content`, via `CONTENT_DIR`) asserting routes, metadata, no JS, no external resources and no broken links
+Panel, run from `panel/`: `npm ci`, `npm run dev` (applies local migrations, serves http://localhost:4322), `npm run check`, `npm run lint`, `npm test`, `npm run build`.
 CI (`.github/workflows/ci.yml`) runs: ci, validate:content, check, lint, test, build. Actions pinned by SHA.
 
 ## Non-negotiable rules (each must be testable)
@@ -38,6 +40,7 @@ CI (`.github/workflows/ci.yml`) runs: ci, validate:content, check, lint, test, b
 7. Markdown is restricted: no raw HTML, no inline scripts, no `javascript:` links. Images are validated and stripped of EXIF.
 8. No secrets in the repo, in CI logs or in client bundles. Use env vars / secret manager.
 9. Security headers (CSP, etc.) are part of the definition of done for any deploy-related change.
+10. The panel fails closed: a production build rejects every request unless identity is verified. The local identity exists only under `import.meta.env.DEV`. Approved revisions and the audit log are immutable.
 
 ## Status handling
 Items marked "proposto" or "pendente" in `docs/` are NOT decisions. If a task depends on one, ask the user; do not assume.

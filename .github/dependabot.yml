@@ -11,6 +11,17 @@ updates:
       # Types must match the Node major in .nvmrc.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: /panel
+    schedule:
+      interval: weekly
+    ignore:
+      # @astrojs/check does not support TypeScript 7 yet (see CLAUDE.md).
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # Types must match the Node major in .nvmrc.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

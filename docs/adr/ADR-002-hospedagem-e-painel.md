@@ -1,6 +1,6 @@
 # ADR-002: hospedagem do site e painel de conteúdo próprio
 
-Status: **aceito** em 29/11/2026. Detalha a ADR-001 (painel próprio baseado em Git).
+Status: **aceito** em 29/11/2026; login e perfis **substituídos pela ADR-003** em 22/12/2026. Detalha a ADR-001 (painel próprio baseado em Git).
 
 ## Contexto
 - O blog é exclusivo da nutricionista e serve de portfólio do fundador. **Não é comercializado.** O produto comercial é o sistema clínico, em outra URL; o site só tem um link para ele (SITE-05). O site público não tem autenticação.
