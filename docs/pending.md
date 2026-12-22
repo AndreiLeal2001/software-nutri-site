@@ -14,7 +14,7 @@
 - [x] Decidir ADR-002: painel próprio em Workers + D1, publicação automática, perfis SuperAdmin e Admin.
 - [x] Tornar o repositório público após o merge da limpeza de `docs/` (histórico do Git aceito como está).
 - [x] Após público: regra `protect-main` (PR + check `site`, sem force push nem exclusão), Dependabot alerts e security updates, reporte privado de vulnerabilidades.
-- [ ] Após público: secret scanning e push protection (verificado em 22/12/2026: ainda desativados).
+- [x] Após público: secret scanning e push protection (verificado em 22/12/2026: ativos).
 - [ ] Após público: confirmar aprovação de CI para PRs de forks e `GITHUB_TOKEN` somente leitura.
 - [ ] Auto-merge do repositório: ativar na S4, junto com o painel (ADR-002).
 - [ ] `css-what` (moderada) e `domutils` (alta) vulneráveis via `astro > svgo > css-select@6`: aguardar correção upstream. Não alcançável hoje: o site não importa SVG nem configura o otimizador SVG do Astro. Reavaliar se isso mudar. Não usar `npm audit fix --force` (faria downgrade do Astro).
