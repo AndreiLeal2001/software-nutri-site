@@ -13,7 +13,8 @@ CREATE TABLE posts (
   refs TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(refs)),
   next_review_on TEXT,
   first_approved_on TEXT,
-  approved_revision_id TEXT,
+  -- Revision that should be on the site; NULL if never approved or taken down.
+  live_revision_id TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
   updated_by TEXT NOT NULL

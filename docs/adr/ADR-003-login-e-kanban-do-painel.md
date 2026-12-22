@@ -11,7 +11,7 @@ Status: **aceito** em 22/12/2026. Substitui, na ADR-002, o item 5 (login), os it
 2. **Falha fechada:** enquanto o Access não estiver ligado (P3), o build de produção recusa toda requisição. A identidade local só existe em `astro dev` e só responde em localhost.
 3. **Kanban:** Rascunho → Em revisão → Publicado → Arquivado. Um cartão por post.
 4. **Revisão imutável:** aprovar grava uma cópia congelada do post (`revisions`). A publicação lê dessa cópia, nunca do texto em edição. Editar um post aprovado devolve o cartão para Rascunho sem mexer na versão aprovada.
-5. **Imagens:** reduzidas e regravadas como JPEG no navegador, o que descarta EXIF. O servidor recusa qualquer arquivo que não seja JPEG ou que ainda tenha metadados. Ficam no D1 até a publicação.
+5. **Imagens:** reduzidas e regravadas como JPEG no navegador, o que descarta EXIF. O servidor recusa o que não for JPEG e regrava o arquivo só com os segmentos necessários para exibir a imagem. Ficam no D1 até a publicação.
 6. **Ferramentas:** `@astrojs/cloudflare` 15 e a CLI `cf`, que substituiu o `wrangler` nessa versão do adapter.
 
 ## Regras do fluxo
@@ -21,7 +21,7 @@ Status: **aceito** em 22/12/2026. Substitui, na ADR-002, o item 5 (login), os it
 | Em revisão | Rascunho | — |
 | Em revisão | Publicado | Validação completa sem pendências + confirmação explícita |
 | Publicado | Rascunho | Abre nova versão; a aprovada permanece |
-| Publicado | Arquivado | — |
+| Publicado | Arquivado | Retira a versão do site |
 | Arquivado | Rascunho | — |
 
 A data de publicação é a da primeira aprovação; a data de revisão é a da aprovação mais recente.

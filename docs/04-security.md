@@ -5,7 +5,7 @@
 | SSEC-01 | Headers: CSP restritiva, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy | S2 (nuvem) |
 | SSEC-02 | Sem cookies/scripts de terceiros por padrão; exceção exige ADR | S1 |
 | SSEC-03 | Markdown sem HTML cru; links com esquema permitido | S1 |
-| SSEC-04 | Upload: só JPEG verificado pelo conteúdo, limite de tamanho, nome gerado, metadados recusados | S4 |
+| SSEC-04 | Upload: só JPEG verificado pelo conteúdo, limite de tamanho, nome gerado, metadados removidos no servidor | S4 |
 | SSEC-05 | Painel atrás do Cloudflare Access com MFA; identidade revalidada no Worker; falha fechada sem Access (ADR-003) | S4 |
 | SSEC-06 | GitHub App com permissão mínima (só este repositório); `main` protegida; CI obrigatório antes do merge automático (sem revisão humana, ADR-002); reversão pelo SuperAdmin | S4 |
 | SSEC-07 | CI: ações pinadas por SHA, secret scanning e push protection (repositório público), dependabot/auditoria de dependências | S1+ |
